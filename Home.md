@@ -1,21 +1,40 @@
 # 🚌 Bus Tracker Genérico 🚌
 ## Introdução
 ### Finalidade
-
-Este documento fornece uma visão arquitetural abrangente do sistema, usando diversas visões de arquitetura para representar diferentes aspectos do sistema. Ele pretende capturar e transmitir as decisões arquiteturas significativas que foram tomadas em relação ao sistema.
+A finalidade deste software é a de possibilitar que qualquer individuo com acesso a internet consiga visualizar as rotas e horários de cada linha de ônibus de forma mais interativa.
 
 ### Escopo
-O Documento da Arquitetura de Software se aplica ao Sistema de Paginação de Esportes Universitários que será desenvolvido pela Integração do Contexto.
+Atualmente o escopo se limita a cidade de Cascavel e todas as suas linhas de ônibus.
 
 ## Representação de Arquitetura
-A arquitetura construída para o vgit é semelhante ao MVC convencional, com model, view e interface, porém com algumas alterações para se adequar melhor ao sistema em si.
+A arquitetura do BTG é um MVC, sendo a view uma single page application (SPA) feita em react; e o controller e model uma API REST feita em Node.js, fornecendo todos os dados necessários para a view. O banco de dados de escolha foi o mongoDB. A arquitetura é bem simples, pois só há um modelo no banco. Há imagem abaixa ilustra a arquitetura. A view foi simplificada para "React Components" pois ela é complexa o suficiente para gerar outro diagrama interno.
+![image](https://user-images.githubusercontent.com/28989384/71098381-644d0d80-2190-11ea-8524-89937c1f59b9.png)
 
 ## Objetivos de Arquitetura e Restrições
-O objetivo da arquitetura usada/construída é suprir todas as funcionalidade inicialmente planejadas para o sistema, que inclui as funcionalidade implementadas do git. Devido a cada funcionalidade do sistema ser auto-contida, tirando o log, todas essas funcionalidade podem ser colocadas em uma mesma classe, sendo apenas funções dessa classe. A única exceção é o log e as exceções(que são universais para todas as funções), essas foram colocadas em classes separadas devido a essa maior relação com as funções da classe repository(a qual contém as funcionalidade implementadas).
+O objetivo da arquitetura é ser flexível o suficiente para comportar todas as linhas de ônibus diferentes, utilizando o mesmo modelo de base. A escolha de uma API REST como back end é de possibilitar que outras pessoas que queiram trabalhar com os nossos dados possam usufruir deles, pois são abertos.
 
 ## Visualização de Casos de Uso
-Devido a grande similaridade entre cada processo de cada função do sistema, um caso de uso geral foi criado, o qual abrange todos os casos de uso, com algumas particularidade para cada um deles.
+Existem somente dois casos de uso para a aplicação, considerando que o usuário não use os serviços da API diretamente, e sim da página web. Eles são:
+- Visualizar Rotas
+- Visualizar Horários
 
-### Descrições Significativas de Caso de Uso
+### Visualizar Rotas
+1. Usuário quer visualizar a rota de uma determinada linha
+2. Na barra lateral o botão mapa precisa estar selecionado
+3. Ele procura a linha na barra lateral
+4. Após encontro-la, é necessário clica-la e a assim a rota pode ser visualizada no mapa.
 
-## Visão Geral
+### Visualizar Horários
+1. Usuário quer visualizar o horário de uma determinada linha
+2. Na barra lateral ele seleciona o botão Horário
+3. Ele procura a linha na barra lateral
+4. Após encontro-la, é necessário clica-la e a assim o horário da linha pode ser visualizado na tabela ao lado.
+
+## Visualização do Processo
+A design do BTG é simples e intuitivo. Basta o usuário selecionar a linha e a funcionalidade que deseja usar. O mapa utilizado somente com zoom e "arrasta-lo" com o mouse, e a os horários são estáticos. O usuário ainda pode filtrar a linha que ele deseja utilizando-se da barra de pesquisa.
+
+## Visualização da Implantação
+O BTG é um serviço web que pode ser acessado por qualquer navegador que possua internet. O Babel incluso no pacote do React cuida para que ele esteja disponível para a maior quantidade possível de navegadores, dos mais antigos aos mais novos.
+
+## Tamanho e Desempenho
+O BTG é um ferramenta onde o desempenho é afetado pela conexão da internet do usuário, devidos as requisições HTTP realizadas para obter os dados. Porém uma vez obtidos, são armazenados em cache, e como se tratam de arquivos JSON, são bem leves. 
