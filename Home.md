@@ -7,7 +7,7 @@ A finalidade deste software é a de possibilitar que qualquer individuo com aces
 Atualmente o escopo se limita a cidade de Cascavel e todas as suas linhas de ônibus.
 
 ## Representação de Arquitetura
-A arquitetura do BTG é um MVC, sendo a view uma single page application (SPA) feita em react; e o controller e model uma API REST feita em Node.js, fornecendo todos os dados necessários para a view. O banco de dados de escolha foi o mongoDB. A arquitetura é bem simples, pois só há um modelo no banco. Há imagem abaixa ilustra a arquitetura. A view foi simplificada para "React Components" pois ela é complexa o suficiente para gerar outro diagrama interno.
+A arquitetura do BTG é um MVC, sendo a view uma single page application (SPA) feita em react; e o controller e model uma API REST feita em Node.js, fornecendo todos os dados necessários para a view. O banco de dados de escolha foi o mongoDB. A arquitetura é bem simples, pois só há um modelo no banco. Há imagem abaixo ilustra a arquitetura. A view foi simplificada para "React Components" pois ela é complexa o suficiente para gerar outro diagrama interno.
 ![image](https://user-images.githubusercontent.com/28989384/71098381-644d0d80-2190-11ea-8524-89937c1f59b9.png)
 
 ## Objetivos de Arquitetura e Restrições
