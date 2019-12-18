@@ -21,20 +21,20 @@ Existem somente dois casos de uso para a aplicação, considerando que o usuári
 ### Visualizar Rotas
 1. Usuário quer visualizar a rota de uma determinada linha
 2. Na barra lateral o botão mapa precisa estar selecionado
-3. Ele procura a linha na barra lateral
+3. Ele procura a linha na barra lateral, usando o campo de busca
 4. Após encontro-la, é necessário clica-la e a assim a rota pode ser visualizada no mapa.
 
 ### Visualizar Horários
 1. Usuário quer visualizar o horário de uma determinada linha
 2. Na barra lateral ele seleciona o botão Horário
-3. Ele procura a linha na barra lateral
+3. Ele procura a linha na barra lateral, usando o campo de busca
 4. Após encontro-la, é necessário clica-la e a assim o horário da linha pode ser visualizado na tabela ao lado.
 
 ## Visualização do Processo
-A design do BTG é simples e intuitivo. Basta o usuário selecionar a linha e a funcionalidade que deseja usar. O mapa utilizado somente com zoom e "arrasta-lo" com o mouse, e a os horários são estáticos. O usuário ainda pode filtrar a linha que ele deseja utilizando-se da barra de pesquisa.
+A design do BTG é simples e intuitivo. Basta o usuário selecionar a linha e a funcionalidade que deseja usar. É possível dar zoom no mapa usando o *scroll* do mouse alem de arrasta-lo para qualquer direção, já visualização dos horários é estática. O usuário ainda pode filtrar a linha que ele deseja utilizando-se da barra de pesquisa.
 
 ## Visualização da Implantação
 O BTG é um serviço web que pode ser acessado por qualquer navegador que possua internet. O Babel incluso no pacote do React cuida para que ele esteja disponível para a maior quantidade possível de navegadores, dos mais antigos aos mais novos.
 
 ## Tamanho e Desempenho
-O BTG é um ferramenta onde o desempenho é afetado pela conexão da internet do usuário, devidos as requisições HTTP realizadas para obter os dados. Porém uma vez obtidos, são armazenados em cache, e como se tratam de arquivos JSON, são bem leves. 
+O BTG é um ferramenta onde o desempenho é afetado pela conexão da internet do usuário, devidos as requisições HTTP realizadas para obter os dados. Porém uma vez que a pagina é carregada, os dados são armazenados em cache, e as funcionalidades de busca e visualização dos dados podem ser utilizadas, mesmo que o aparelho perca a conexão com a rede. 
